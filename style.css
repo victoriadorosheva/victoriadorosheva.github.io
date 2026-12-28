@@ -164,9 +164,9 @@ p { text-wrap: pretty; }
 .float { animation: float 6s ease-in-out infinite alternate; }
 .float.slow { animation-duration: 8s; animation-delay: -3s; }
 @keyframes float { from { translate: 0 -5px; } to { translate: 0 7px; } }
-/* CV на первом экране: ход вверх больше */
-.hero-cv.float { animation: float-cv 5s ease-in-out -2.5s infinite alternate; }
-@keyframes float-cv { from { translate: 0 5px; } to { translate: 0 -32px; } }
+/* CV на первом экране: поднят на 57px (на ширине 1440) и ходит на 36px; --up — верхняя точка, на низких экранах меньше, чтобы не задеть меню */
+.hero-cv.float { --h: clamp(700px, min(63.89vw, 100svh), 1080px); --up: max(6px, min(5.2vw, .6 * var(--h) - 23.19vw - 72px)); animation: float-cv 5s ease-in-out -2.5s infinite alternate; }
+@keyframes float-cv { from { translate: 0 min(10px, 36px - var(--up)); } to { translate: 0 calc(-1 * var(--up)); } }
 
 /* планшет */
 @media (max-width: 1100px) {
