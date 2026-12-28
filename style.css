@@ -164,6 +164,9 @@ p { text-wrap: pretty; }
 .float { animation: float 6s ease-in-out infinite alternate; }
 .float.slow { animation-duration: 8s; animation-delay: -3s; }
 @keyframes float { from { translate: 0 -5px; } to { translate: 0 7px; } }
+/* CV на первом экране: ход вверх больше */
+.hero-cv.float { animation: float-cv 5s ease-in-out -2.5s infinite alternate; }
+@keyframes float-cv { from { translate: 0 5px; } to { translate: 0 -32px; } }
 
 /* планшет */
 @media (max-width: 1100px) {
