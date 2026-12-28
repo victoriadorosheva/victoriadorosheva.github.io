@@ -12,7 +12,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { font: 400 18px/1.5 var(--body); color: var(--ink); background: #fff; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font: 400 18px/1.5 var(--body); color: var(--ink); background: #13439b; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body.menu-open { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -20,6 +20,9 @@ ol, ul { list-style: none; padding: 0; }
 h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid #ffa0c7; outline-offset: 4px; border-radius: 8px; }
+
+/* в самом конце страницы: верх под часами остаётся синим, пока низ зелёный (iOS 26) */
+.at-end.on-sky::before { content: ""; position: fixed; inset: 0 0 auto; height: 4px; z-index: 9; background: #13439b; pointer-events: none; }
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 20px; top: -80px; z-index: 50; padding: 12px 20px; border-radius: 28px; background: #fff; color: var(--cherry); }
@@ -133,7 +136,7 @@ p { text-wrap: pretty; }
 @media (hover: hover) { .links a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* страница кейса */
-.case-page { background: var(--pale); }
+.case-body { background: var(--pale); box-shadow: 0 -2px 0 var(--pale); }
 .case-top { position: relative; background: linear-gradient(var(--sky-top), #4c88de 68%, var(--pale) 68%); }
 .case-title { margin-top: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: #fff; }
 .case-title h1 { font-size: clamp(64px, 7.78vw, 112px); line-height: .96; letter-spacing: -.05em; }
